@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbfbf8;
+  --color-ink: #12140f;
+  --color-accept: #1a7f37;
+  --color-remove: #c93c2e;
+  --color-rule: #3a3d36;
+  --color-tint: #e3e2da;
+
+  /* ASCII art shatters when it wraps — below this, the masthead is a wordmark. */
+  --breakpoint-xs: 480px;
+
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-body: var(--font-archivo), system-ui, sans-serif;
+}
+
+/* ---------- base ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accept);
+  outline-offset: 2px;
+}
+
+/* Prose is the only place Archivo appears. */
+.prose {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+/* Marker sweep — a highlighter stroke, not a filled block. Three uses on the page. */
+mark {
+  background: linear-gradient(transparent 55%, rgb(245 217 10 / 0.35) 55%);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
+.wrap {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- headings ---------- */
+
+.h1 {
+  font-weight: 700;
+  font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.h2 {
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-rule);
+}
+
+/* Section heading gets a quiet `#` — a shell comment and a markdown heading at once. */
+.hash::before {
+  content: "# ";
+  color: var(--color-rule);
+  font-weight: 400;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-block;
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.12s, transform 0.12s;
+}
+
+.btn-primary {
+  background: var(--color-accept);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn-primary:hover {
+  background: #15682c;
+}
+
+.btn-secondary:hover {
+  background: var(--color-tint);
+}
+
+/* Pressed feel: the button shifts down-right onto its own border. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translate(2px, 2px);
+  }
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Bracket link — the secondary link style. */
+.bracket {
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  text-underline-offset: 3px;
+}
+
+.bracket:hover {
+  color: var(--color-accept);
+  text-decoration: underline;
+}
+
+/* ---------- the one cursor on the page ---------- */
+
+/* Drawn in CSS, not typed as ▊ — the block glyph isn't in the latin subset. */
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background: var(--color-ink);
+  vertical-align: -0.18em;
+  margin-left: 0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cursor {
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- diff card ---------- */
+
+.shadow-flat {
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.diff-line {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  white-space: pre;
+}
+
+.diff-num {
+  color: var(--color-rule);
+  text-align: right;
+  padding-right: 0.85rem;
+  user-select: none;
+}
+
+.diff-add {
+  color: var(--color-accept);
+  background: rgb(26 127 55 / 0.06);
+}
+
+/* Tint kept at 4%: any heavier and the red text drops below 4.5:1 contrast. */
+.diff-del {
+  color: var(--color-remove);
+  background: rgb(201 60 46 / 0.04);
+}
+
+/* ---------- ledger (invoice leader dots) ---------- */
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 2.1;
+}
+
+.ledger-row .leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-rule);
+  opacity: 0.5;
+  transform: translateY(-0.3em);
+  min-width: 1rem;
+}
+
+/* ---------- faq ---------- */
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::after {
+  content: "+";
+  float: right;
+  color: var(--color-rule);
+  font-weight: 400;
+}
+
+details[open] > summary::after {
+  content: "−";
+}
+
+/* ---------- form ---------- */
+
+.field {
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+  background: var(--color-paper);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  width: 100%;
+}
+
+.field::placeholder {
+  color: var(--color-rule);
+  opacity: 0.7;
+}
